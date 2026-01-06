@@ -34,7 +34,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <a href="tel:61982069490" class="btn btn-red">Ligar Agora</a>
                 </div>
             </div>
-            <img src="guincho.jpg" alt="Guincho" class="hero-img">
+            <div class="hero-carousel">
+                <div class="carousel">
+                    <div class="carousel-window">
+                        <div class="carousel-track" id="hero-carousel-track">
+                            <img src="guincho.jpg" alt="Guincho" class="hero-img">
+                        </div>
+                    </div>
+                    <div class="carousel-dots" id="hero-carousel-dots" aria-label="Seleção de imagem"></div>
+                </div>
+            </div>
         </section>
 
         <section class="como-ajudar">
@@ -140,6 +149,69 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <img src="logo.png" alt="Logo Guincho" class="logo-footer">
         <p>Copyright © 2025 - Todos os direitos reservados. CNPJ: 23.974.334/0001-61</p>
     </footer>
+    <script>
+        (function () {
+            const images = [
+                'guincho.jpg',
+                'guincho2.jpg',
+                'guincho3.jpg',
+                'guincho4.jpg'
+            ];
+            const track = document.getElementById('hero-carousel-track');
+            const dotsContainer = document.getElementById('hero-carousel-dots');
+            if (!track || !dotsContainer) return;
+
+            track.innerHTML = '';
+            images.forEach((src, index) => {
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = 'Guincho ' + (index + 1);
+                img.className = 'hero-img';
+                img.setAttribute('data-index', index);
+                track.appendChild(img);
+
+                const dot = document.createElement('button');
+                dot.className = 'carousel-dot' + (index === 0 ? ' active' : '');
+                dot.setAttribute('data-index', index);
+                dot.type = 'button';
+                dot.setAttribute('aria-label', 'Ir para imagem ' + (index + 1));
+                dotsContainer.appendChild(dot);
+            });
+
+            let currentIndex = 0;
+            const total = images.length;
+            const dots = Array.from(dotsContainer.children);
+
+            function update() {
+                const offset = -currentIndex * 100;
+                track.style.transform = 'translateX(' + offset + '%)';
+                dots.forEach((dot, idx) => dot.classList.toggle('active', idx === currentIndex));
+            }
+
+            function goTo(index) {
+                currentIndex = (index + total) % total;
+                update();
+            }
+
+            dots.forEach((dot, idx) => dot.addEventListener('click', () => goTo(idx)));
+
+            let autoplay = setInterval(() => goTo(currentIndex + 1), 4500);
+            function resetAutoplay() {
+                clearInterval(autoplay);
+                autoplay = setInterval(() => goTo(currentIndex + 1), 4500);
+            }
+            dots.forEach((el) => el?.addEventListener('click', resetAutoplay));
+
+            // Pausa no hover
+            const carouselWindow = document.querySelector('.carousel-window');
+            carouselWindow.addEventListener('mouseenter', () => clearInterval(autoplay));
+            carouselWindow.addEventListener('mouseleave', () => {
+                autoplay = setInterval(() => goTo(currentIndex + 1), 4500);
+            });
+
+            update();
+        })();
+    </script>
 </body>
 
 </html>

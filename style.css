@@ -431,3 +431,72 @@ footer p {
     }
 }
 
+/* Carrossel de Imagens */
+.hero-carousel {
+    flex: none;
+    width: 550px;
+    max-width: 100%;
+}
+
+.carousel {
+    position: relative;
+    width: 100%;
+}
+
+.carousel-window {
+    width: 100%;  
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 0 32px 4px #fff4, 0 0 0 8px #111;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.45s ease;
+}
+
+.carousel-track img {
+    flex: 0 0 100%; 
+    width: 100%;
+    max-width: none;
+    height: auto;
+    flex-shrink: 0;
+    object-fit: cover;
+    display: block;
+    border-radius: 20px;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.carousel-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid #fff;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.carousel-dot.active {
+    background: #C22433;
+    box-shadow: 0 0 12px #C22433;
+}
+
+.carousel-dot:hover {
+    background: rgba(194, 36, 51, 0.8);
+    transform: scale(1.2);
+}
+
+@media (max-width: 600px) {
+    .hero-carousel {
+        width: 100%;
+        max-width: 350px;
+    }
+}
+
